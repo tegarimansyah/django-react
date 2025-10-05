@@ -1,0 +1,7 @@
+version: "0.5"
+
+processes:
+  runserver:
+    command: python manage.py runserver
+  tailwind:
+    command: npx @tailwindcss/cli -i ./client/index.src.css -o ./static/index.css --watch;
