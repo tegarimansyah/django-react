@@ -46,7 +46,8 @@ INSTALLED_APPS = [
     'django_browser_reload',
     'reactivated',
 
-    'myapp',
+    'apps.myapp',
+    'apps.accounts'
 ]
 
 MIDDLEWARE = [

@@ -19,7 +19,8 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('myapp/', include('myapp.urls')),
+    path('myapp/', include('apps.myapp.urls')),
+    path('accounts/', include('apps.accounts.urls')),
 
     path("__reload__/", include("django_browser_reload.urls")),
 ]

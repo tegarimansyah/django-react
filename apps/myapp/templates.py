@@ -8,3 +8,7 @@ class MyTemplate(NamedTuple):
     title: str
     age: int
     location: str
+
+@template
+class OurTemplate(NamedTuple):
+    test: str

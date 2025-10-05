@@ -9,8 +9,8 @@ This is a **Django + React hybrid application** using the **Reactivated** framew
 ### Core Architecture Pattern
 
 1. **Django Backend (Python)**:
-   - Views in `myapp/views.py` create and render template instances
-   - Templates are defined as `NamedTuple` classes in `myapp/templates.py` using the `@template` decorator
+   - Views in `apps/myapp/views.py` and `apps/accounts/views.py` create and render template instances
+   - Templates are defined as `NamedTuple` classes in `apps/*/templates.py` using the `@template` decorator
    - These Python template classes define the props structure
 
 2. **React Frontend (TypeScript)**:
@@ -26,11 +26,14 @@ This is a **Django + React hybrid application** using the **Reactivated** framew
 ### Key Files Structure
 
 - `cms_project/` - Django project settings and main URL configuration
-- `myapp/` - Django app containing views, templates (Python definitions), models
+- `apps/` - Django apps directory
+  - `apps/myapp/` - Main Django app containing views, templates (Python definitions), models
+  - `apps/accounts/` - Authentication and user management app
 - `client/` - React/TypeScript frontend code
   - `client/templates/` - React components matching Django templates
   - `client/components/` - Reusable UI components (shadcn/ui)
   - `client/index.tsx` - Frontend entry point for hydration
+- `static/` - Static files directory for CSS output
 
 ## Development Commands
 
@@ -47,7 +50,7 @@ Or run individually:
 python manage.py runserver
 
 # Tailwind CSS watcher
-npx @tailwindcss/cli -i ./client/index.src.css -o ./client/index.css --watch
+npx @tailwindcss/cli -i ./client/index.src.css -o ./static/index.css --watch
 ```
 
 ### Database Management
@@ -90,7 +93,7 @@ npm install <package-name>
 
 When creating a new page:
 
-1. Define the template in `myapp/templates.py`:
+1. Define the template in `apps/myapp/templates.py` (or the appropriate app):
 ```python
 @template
 class MyNewTemplate(NamedTuple):
@@ -98,7 +101,7 @@ class MyNewTemplate(NamedTuple):
     # ... other fields
 ```
 
-2. Create the view in `myapp/views.py`:
+2. Create the view in `apps/myapp/views.py` (or the appropriate app):
 ```python
 def my_new_view(request: HttpRequest) -> HttpResponse:
     return templates.MyNewTemplate(
@@ -115,7 +118,7 @@ export const Template = (props: templates.MyNewTemplate) => (
 );
 ```
 
-4. Add URL routing in `myapp/urls.py`
+4. Add URL routing in the appropriate app's `urls.py` file (e.g., `apps/myapp/urls.py`)
 
 ## Tech Stack
 
@@ -128,7 +131,7 @@ export const Template = (props: templates.MyNewTemplate) => (
 
 ## Important Notes
 
-- Tailwind source is `client/index.src.css`, output is `client/index.css`
+- Tailwind source is `client/index.src.css`, output is `static/index.css`
 - TypeScript paths configured: `@client/*` → `client/*`, `@reactivated` → `node_modules/_reactivated`
 - The app uses React hydration, not client-side only rendering
 - Django template definitions drive TypeScript types automatically

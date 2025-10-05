@@ -12,56 +12,55 @@ import {
 import { Input } from "@client/components/ui/input"
 import { Label } from "@client/components/ui/label"
 
-export function LoginForm({
-    className,
-    ...props
-}: React.ComponentProps<"div">) {
+import {templates, useForm, CSRFToken} from "@reactivated"
+
+export function LoginForm(props: templates.AccountRegisterTemplate) {
+    const form = useForm({form: props.form});
+
     return (
-        <div className={cn("flex flex-col gap-6", className)} {...props}>
+        <div className={cn("flex flex-col gap-6")}>
             <Card>
                 <CardHeader>
-                    <CardTitle>Login to your account</CardTitle>
+                    <CardTitle>Create an account</CardTitle>
                     <CardDescription>
-                        Enter your email below to login to your account
+                        Enter your username and password to register
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form>
+                    <form method="POST">
+                        <CSRFToken />
+                        {/* {form.errors?.username} */}
+                        {/* {form.errors?.password1} */}
+                        {/* {form.nonFieldErrors?.map((error, index) => (
+                            <div key={index}>{error}</div>
+                        ))} */}
                         <div className="flex flex-col gap-6">
                             <div className="grid gap-3">
-                                <Label htmlFor="email">Email</Label>
+                                <Label htmlFor="username">{form.fields.username.label}</Label>
                                 <Input
-                                    id="email"
-                                    type="email"
-                                    placeholder="m@example.com"
+                                    id="username"
+                                    name="username"
+                                    placeholder="yourusername"
                                     required
                                 />
                             </div>
                             <div className="grid gap-3">
-                                <div className="flex items-center">
-                                    <Label htmlFor="password">Password</Label>
-                                    <a
-                                        href="#"
-                                        className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                                    >
-                                        Forgot your password?
-                                    </a>
-                                </div>
-                                <Input id="password" type="password" required />
+                                <Label htmlFor="password">{form.fields.password1.label}</Label>
+                                <Input id="password" type="password" name="password1" required />
                             </div>
                             <div className="flex flex-col gap-3">
                                 <Button type="submit" className="w-full">
-                                    Login
+                                    Register
                                 </Button>
                                 <Button variant="outline" className="w-full">
-                                    Login with Google
+                                    Register with Google
                                 </Button>
                             </div>
                         </div>
                         <div className="mt-4 text-center text-sm">
-                            Don&apos;t have an account?{" "}
+                            Already have an account?{" "}
                             <a href="#" className="underline underline-offset-4">
-                                Sign up
+                                Login
                             </a>
                         </div>
                     </form>
