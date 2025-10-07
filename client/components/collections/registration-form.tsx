@@ -1,23 +1,22 @@
 import React from "react"
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { Button } from "@client/components/ui/button"
+import { Card, CardContent } from "@client/components/ui/card"
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+} from "@client/components/ui/field"
+import { Input } from "@client/components/ui/input"
 
-export function SignupForm({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+import {templates, useForm, CSRFToken} from "@reactivated"
+
+export function SignupForm(props: templates.AccountRegisterTemplate) {
+  const form = useForm({form: props.form});
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={"flex flex-col gap-6"}>
       <Card className="overflow-hidden p-0">
         <CardContent className="grid p-0 md:grid-cols-2">
           <form className="p-6 md:p-8">
